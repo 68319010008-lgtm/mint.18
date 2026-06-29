@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sidebar Interactive Demo</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background-color: #f0f2f5; color: #333; padding: 20px; }
+        .container { display: flex; max-width: 1200px; margin: 0 auto; gap: 25px; }
+        .main-content { flex: 3; background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .sidebar { flex: 1; display: flex; flex-direction: column; gap: 20px; min-width: 320px; }
+        .widget { background: #ffffff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .widget-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 15px; padding-bottom: 8px; border-bottom: 3px solid #3498db; }
+        
+        /* Interactive Elements */
+        .clickable { cursor: pointer; transition: all 0.2s; }
+        
+        /* Banner */
+        .banner-ad { background: linear-gradient(135deg, #2980b9, #2c3e50); color: white; padding: 25px 20px; text-align: center; border-radius: 12px; display: block; text-decoration: none; }
+        .banner-ad:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.2); }
+
+        /* Lists */
+        .widget-list { list-style: none; }
+        .widget-list li { border-bottom: 1px solid #edf2f7; padding: 10px 0; }
+        .widget-list li:hover { color: #3498db; padding-left: 5px; cursor: pointer; }
+
+        /* Items (News / Products) */
+        .item-row { display: flex; gap: 12px; margin-bottom: 15px; align-items: center; padding: 5px; border-radius: 8px; }
+        .item-row:hover { background: #f8fafc; color: #3498db; }
+        .item-img { width: 65px; height: 65px; object-fit: cover; border-radius: 8px; background: #3498db; color: white; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+
+        /* Calendar */
+        .simple-calendar { width: 100%; border-collapse: collapse; text-align: center; font-size: 0.85rem; }
+        .simple-calendar th, .simple-calendar td { padding: 8px 0; }
+        .simple-calendar .today { background: #3498db; color: white; border-radius: 50%; display: inline-block; width: 28px; height: 28px; line-height: 28px; }
+
+        /* Tags */
+        .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag-item { padding: 6px 14px; background: #edf2f7; color: #4a5568; font-size: 0.8rem; border-radius: 20px; }
+        .tag-item:hover { background: #3498db; color: white; }
+
+        @media (max-width: 992px) { .container { flex-direction: column; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <main class="main-content">
+        <h2>หน้าร้านค้า / บล็อกจำลอง</h2>
+        <p style="margin-top: 15px;">ทดลองเอาเมาส์ไปชี้และ **"กดคลิก"** เมนูต่าง ๆ ที่แถบ Sidebar ด้านขวามือเพื่อดูการตอบสนองได้เลยครับ</p>
+    </main>
+
+    <aside class="sidebar">
+
+        <div class="banner-ad clickable" onclick="showAlert('คุณกดเปิดหน้า: โปรโมชันพิเศษ Mid-Year Sale!')">
+            <h3>Mid-Year Sale! 🎁</h3>
+            <p style="margin-top: 10px; background:rgba(255,255,255,0.2); padding: 5px; border-radius:20px;">คลิกรับคูปอง</p>
+        </div>
+
+        <div class="widget">
+            <h3 class="widget-title">เมนูลัด</h3>
+            <ul class="widget-list">
+                <li class="clickable" onclick="showAlert('กำลังไปที่: หน้าแรก')">🏠 หน้าแรก</li>
+                <li class="clickable" onclick="showAlert('กำลังไปที่: หน้าเกี่ยวกับเรา')">ℹ️ เกี่ยวกับเรา</li>
+                <li class="clickable" onclick="showAlert('กำลังไปที่: หน้าติดต่อเรา')">📞 ติดต่อเรา</li>
+            </ul>
+        </div>
+
+        <div class="widget">
+            <h3 class="widget-title">หมวดหมู่</h3>
+            <ul class="widget-list">
+                <li class="clickable" onclick="showAlert('กรองเนื้อหาเฉพาะ: เทคโนโลยี')">💻 เทคโนโลยี (24)</li>
+                <li class="clickable" onclick="showAlert('กรองเนื้อหาเฉพาะ: การตลาด')">📈 การตลาดออนไลน์ (18)</li>
+            </ul>
+        </div>
+
+        <div class="widget">
+            <h3 class="widget-title">ข่าวล่าสุด</h3>
+            <div class="item-row clickable" onclick="showAlert('กำลังเปิดอ่านข่าว: เทรนด์ AI 2026')">
+                <div class="item-img">ข่าว AI</div>
+                <div><b>อัปเดตเทรนด์ AI ปี 2026 มีอะไรใหม่บ้าง?</b></div>
+            </div>
+        </div>
+
+        <div class="widget">
+            <h3 class="widget-title">สินค้ายอดนิยม</h3>
+            <div class="item-row clickable" onclick="showAlert('ระบบนำคุณไปที่หน้าสินค้า: คีย์บอร์ดกลไก RGB')">
+                <div class="item-img" style="background: #e67e22;">คีย์บอร์ด</div>
+                <div>
+                    <div><b>Mechanical Keyboard RGB</b></div>
+                    <div style="color: #e74c3c; font-weight: bold;">฿2,490</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="widget">
+            <h3 class="widget-title">ปฏิทินกิจกรรม</h3>
+            <table class="simple-calendar">
+                <thead><tr><th>อา</th><th>จ</th><th>อ</th><th>พ</th><th>พฤ</th><th>ศ</th><th>ส</th></tr></thead>
+                <tbody>
+                    <tr><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+                    <tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+                    <tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+                    <tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+                    <tr><td>28</td><td class="today clickable" onclick="showAlert('กิจกรรมวันนี้: เปิดตัวสินค้าใหม่ประจำเดือนมิถุนายน!')">29</td><td>30</td><td></td><td></td><td></td><td></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="widget">
+            <h3 class="widget-title">ป้ายกำกับ (Tags)</h3>
+            <div class="tag-cloud">
+                <span class="tag-item clickable" onclick="showAlert('ค้นหาแท็ก: #AI')">#AI</span>
+                <span class="tag-item clickable" onclick="showAlert('ค้นหาแท็ก: #Gadget')">#Gadget</span>
+                <span class="tag-item clickable" onclick="showAlert('ค้นหาแท็ก: #Coding')">#Coding</span>
+            </div>
+        </div>
+
+    </aside>
+</div>
+
+<script>
+    function showAlert(message) {
+        alert(message);
+    }
+</script>
+
+</body>
+</html>
